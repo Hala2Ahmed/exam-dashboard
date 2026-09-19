@@ -1,7 +1,7 @@
+import ChangePasswordForm from "./_components/change-password-form";
+
 export default function page() {
     return (
-        <div>
-            change password
-        </div>
+        <ChangePasswordForm />
     )
 }

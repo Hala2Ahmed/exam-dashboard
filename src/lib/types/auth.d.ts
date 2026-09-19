@@ -1,5 +1,5 @@
 import { FORGOT_PASSWORD_STEPS, REGISTER_STEPS } from "../constants/auth.constant";
-import { emailSchema, loginSchema, registerSchema, resetPasswordSchema, verifyResetCodeSchema } from "../schemes/auth.schema";
+import { changePasswordSchema, emailSchema, loginSchema, registerSchema, resetPasswordSchema, verifyResetCodeSchema } from "../schemes/auth.schema";
 import { User } from "./user";
 
 export type LoginFields = z.infer<typeof loginSchema>
@@ -30,3 +30,5 @@ export type ForgotPasswordResponse = {
     message: string
     resetToken: string
 }
+
+export type ChangePasswordFields = z.infer<typeof changePasswordSchema>

@@ -73,3 +73,24 @@ export const resetPasswordSchema = z
         message: 'Password and confirm password must match',
         path: ['confirmPassword'],
     })
+
+export const changePasswordSchema = z
+    .object({
+        currentPassword: z
+            .string()
+            .nonempty('Your current password is required'),
+        newPassword: z
+            .string()
+            .nonempty('Your new password is required')
+            .regex(
+                /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/,
+                'Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number and one special character',
+            ),
+        confirmPassword: z
+            .string()
+            .nonempty('Please confirm your new password'),
+    })
+    .refine((data) => data.newPassword === data.confirmPassword, {
+        message: 'Password and confirm password must match',
+        path: ['confirmPassword'],
+    })

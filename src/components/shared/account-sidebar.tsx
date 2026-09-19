@@ -15,7 +15,7 @@ export default function AccountSidebar() {
     const pathname = usePathname()
 
     return (
-        <aside className="flex md:h-178.25 flex-col justify-between bg-white p-6">
+        <aside className="flex sm:h-178.25 flex-col justify-between bg-white p-6">
             <nav className="flex flex-col gap-3">
                 {ACCOUNT_NAV_ITEMS.map((item) => {
                     // Check if the current page matches the navigation item
