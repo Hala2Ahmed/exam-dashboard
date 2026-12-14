@@ -34,7 +34,7 @@ export async function registerUser(registerFields: RegisterFields) {
         method: 'POST',
         body: JSON.stringify(registerFields),
         headers: {
-            ...API_HEADERS,
+            ...API_HEADERS.jsonBody
         },
     })
 
