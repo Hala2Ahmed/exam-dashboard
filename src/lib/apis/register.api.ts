@@ -21,7 +21,7 @@ export async function verifyOtp(verifyResetCodeField: VerifyResetCodeField) {
         method: 'POST',
         body: JSON.stringify(verifyResetCodeField),
         headers: {
-            ...API_HEADERS,
+            ...API_HEADERS.jsonBody,
         },
     })
 
